@@ -27,9 +27,11 @@ namespace blog.Features.Post.CreatePost
                 AuthorId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier)
             };
 
-            if (request.Tags != null && request.Tags.Any(p=> !string.IsNullOrWhiteSpace(p)))
+           var validListTag =  request.Tags?.Distinct().Where(p=> !string.IsNullOrWhiteSpace(p)).ToList();
+
+            if (validListTag != null )
             {
-                foreach (var i in request.Tags.Distinct())
+                foreach (var i in validListTag)
                 {
                     var tag = await _dbContext.Tags.FirstOrDefaultAsync(o => o.Name == i, cancellationToken);
                     if (tag == null)

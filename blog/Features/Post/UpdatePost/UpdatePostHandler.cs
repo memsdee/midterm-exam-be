@@ -31,12 +31,14 @@
                 if (!string.IsNullOrWhiteSpace(request.Title)) post.Title = request.Title;
                 post.PublishedDate = DateTime.UtcNow;
 
-                if (request.Tags == null) { }
-                else if(!request.Tags.Any()) _dbContext.PostTags.RemoveRange(post.PostTags);
-                else if ( request.Tags.Any(p => !string.IsNullOrWhiteSpace(p)))
+                var validListTag = request.Tags?.Distinct().Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
+
+                if (validListTag == null) { }
+                else if(!validListTag.Any()) _dbContext.PostTags.RemoveRange(post.PostTags);
+                else
                 {
-                post.PostTags.Clear();
-                foreach (var i in request.Tags.Distinct())
+                _dbContext.PostTags.RemoveRange(post.PostTags);
+                foreach (var i in validListTag)
                     {
                         var tag = await _dbContext.Tags.FirstOrDefaultAsync(o => o.Name == i, cancellationToken);
                         if (tag == null)
@@ -47,8 +49,8 @@
 
                         post.PostTags.Add(new PostTag
                         {
-                            PostId = post.Id,
-                            TagId = tag.Id
+                            Post = post,
+                            Tag = tag
                         });
                     }
                 }

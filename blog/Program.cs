@@ -101,8 +101,7 @@ using (var scope = app.Services.CreateScope())
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
         if (!await roleManager.RoleExistsAsync("admin")) await roleManager.CreateAsync(new IdentityRole("admin"));
-         
-        if (!await roleManager.RoleExistsAsync("user")) await roleManager.CreateAsync(new IdentityRole("user"));
+                 if (!await roleManager.RoleExistsAsync("user")) await roleManager.CreateAsync(new IdentityRole("user"));
 
         var adminUser = await userManager.FindByEmailAsync(adminAccount["Email"]);
         if (adminUser == null)
