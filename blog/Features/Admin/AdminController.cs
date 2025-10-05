@@ -2,22 +2,22 @@
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using blog.Features.Admin.ChangeRole;
 
-namespace blog.Features.Admin.ChangeRole
+namespace blog.Features.Admin
 {
     [Route("api/admin")]
     [ApiController]
-    public class ChangeRoleController : ControllerBase
+    public class AdminController : ControllerBase
     {
         private readonly IMediator _mediator;
 
-        public ChangeRoleController(IMediator mediator)
+        public AdminController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
         [HttpPost("change-role")]
-        [Tags("Admin")]
         [Authorize(Policy = "admin")]
         public async Task<IActionResult> ChangeRole([FromBody] ChangeRoleCommand request, CancellationToken cancellationToken)
         {

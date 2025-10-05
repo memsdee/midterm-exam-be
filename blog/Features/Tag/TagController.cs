@@ -2,16 +2,17 @@
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using blog.Features.Tag.GetTags;
 
-namespace blog.Features.Tag.GetTags
+namespace blog.Features.Tag
 {
     [Route("api/tag")]
     [ApiController]
-    public class GetTagsController : ControllerBase
+    public class TagController : ControllerBase
     {
         private readonly IMediator _mediator;
 
-        public GetTagsController(IMediator mediator) 
+        public TagController(IMediator mediator) 
         {
             _mediator = mediator;
         }

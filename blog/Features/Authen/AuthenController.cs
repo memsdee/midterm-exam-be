@@ -1,24 +1,33 @@
-﻿using MediatR;
+﻿using blog.Features.Authen.Login;
+using blog.Features.Authen.Register;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using MediatR;
 
-namespace blog.Features.Authen.Register
+namespace blog.Features.Authen
 {
-    [Route("api/[controller]")]
+    [Route("api/auth")]
     [ApiController]
-    public class RegisterController : ControllerBase
+    public class AuthenController : ControllerBase
     {
         private readonly IMediator _mediator;
 
-        public RegisterController(IMediator mediator)
+        public AuthenController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
+        [HttpPost("Login")]
+        [AllowAnonymous]
+        public async Task<IActionResult> Login([FromBody] LoginCommand request, CancellationToken cancellationToken)
+        {
+            var x = await _mediator.Send(request, cancellationToken);
+            return Ok(x);
+        }
+
         [HttpPost("Register")]
         [AllowAnonymous]
-        [Tags("Authen")]
         public async Task<IActionResult> Register([FromBody] RegisterCommand request, CancellationToken cancellationToken)
         {
             var x = await _mediator.Send(request, cancellationToken);
