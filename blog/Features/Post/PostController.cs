@@ -23,7 +23,7 @@ namespace blog.Features.Post
         }
 
         [HttpPost]
-        [Authorize(Roles = "admin,user")]
+        [Authorize(Policy = "user")]
         public async Task<IActionResult> CreatePost([FromBody] CreatePostCommand request, CancellationToken cancellationToken)
         {
             var x = await _mediator.Send(request, cancellationToken);
@@ -31,7 +31,7 @@ namespace blog.Features.Post
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Roles = "admin,user")]
+        [Authorize(Policy = "user")]
         public async Task<IActionResult> DeletePost([FromRoute] int id, CancellationToken cancellationToken)
         {
             var request = new DeletePostCommand { Id = id };
@@ -55,7 +55,7 @@ namespace blog.Features.Post
         }
 
         [HttpGet("by-tag/{tagName}")]
-        [Authorize(Roles = "admin,user")]
+        [Authorize(Policy = "user")]
         public async Task<IActionResult> GetPostsByTag(string tagName, CancellationToken cancellationToken)
         {
             var request = new GetPostsByTagQuery { TagName = tagName };
@@ -64,7 +64,7 @@ namespace blog.Features.Post
         }
 
         [HttpPut("{id}")]
-        [Authorize(Roles = "admin,user")]
+        [Authorize(Policy = "user")]
         public async Task<IActionResult> UpdatePost(int id, UpdatePostCommand request, CancellationToken cancellationToken)
         {
             request.Id = id;

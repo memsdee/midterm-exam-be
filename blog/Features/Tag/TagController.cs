@@ -6,7 +6,7 @@ using blog.Features.Tag.GetTags;
 
 namespace blog.Features.Tag
 {
-    [Route("api/tag")]
+    [Route("api/tags")]
     [ApiController]
     public class TagController : ControllerBase
     {
@@ -18,8 +18,7 @@ namespace blog.Features.Tag
         }
 
         [HttpGet]
-        [Tags("Tag")]
-        [Authorize(Roles = "admin,user")]
+        [Authorize(Policy = "user")]
         public async Task<IActionResult> GetTags(CancellationToken cancellationToken)
         {
             var x = await _mediator.Send(new GetTagsQuery(), cancellationToken);

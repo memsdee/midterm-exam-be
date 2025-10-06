@@ -83,11 +83,12 @@ builder.Services.AddAuthentication(o=>
                 RoleClaimType = ClaimTypes.Role,
                 ValidIssuer = jwtSettings.Issuer,
             };
+
         });
 builder.Services.AddAuthorization(o =>
 {
     o.AddPolicy("admin", p => p.RequireClaim(ClaimTypes.Role, "admin"));
-    o.AddPolicy("user", p => p.RequireClaim(ClaimTypes.Role, "user"));
+    o.AddPolicy("user", p => p.RequireClaim(ClaimTypes.Role, new[] { "user", "admin" }));
 });
 builder.Services.AddHttpContextAccessor();
 

@@ -18,7 +18,7 @@ namespace blog.Features.Authen
             _mediator = mediator;
         }
 
-        [HttpPost("Login")]
+        [HttpPost("login")]
         [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] LoginCommand request, CancellationToken cancellationToken)
         {
@@ -26,7 +26,7 @@ namespace blog.Features.Authen
             return Ok(x);
         }
 
-        [HttpPost("Register")]
+        [HttpPost("register")]
         [AllowAnonymous]
         public async Task<IActionResult> Register([FromBody] RegisterCommand request, CancellationToken cancellationToken)
         {
